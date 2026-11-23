@@ -379,6 +379,37 @@ export interface FocusRun {
   bonusXp: number;
 }
 
+/** How the player rated their own attempt at a Curiosity puzzle, after seeing the answer. */
+export type PuzzleScore = "both" | "answer" | "method" | "neither";
+
+/** One finished Curiosity puzzle: what the player reasoned, and how they scored it. Saved forever. */
+export interface CuriosityAttempt {
+  id: string;
+  /** Puzzle id from the bank (src/lib/leveling/puzzles.ts). */
+  puzzle: string;
+  topic: string;
+  /** Difficulty rung, 1 to 3. */
+  level: number;
+  date: string;
+  created: number;
+  /** The player's own reasoning, written before the answer was shown. */
+  reasoning: string;
+  score: PuzzleScore;
+  xp: number;
+  u?: number;
+}
+
+/** The Curiosity Block in progress: lesson, then puzzle, then reveal, then the scored result. */
+export interface CuriosityRun {
+  puzzle: string;
+  stage: "lesson" | "puzzle" | "reveal" | "done";
+  /** Reasoning typed so far. Locked once the answer is revealed. */
+  text: string;
+  startedAt: number;
+  /** The saved attempt, once scored. */
+  attempt?: string;
+}
+
 /** How a skill's result is measured. "time" is lower-is-better and entered as m:ss; "level" is a named grade from the skill's standard. */
 export type MetricKind = "time" | "higher" | "lower" | "level";
 
@@ -498,6 +529,8 @@ export interface Data {
   focusSlots: FocusSlot[];
   focusRun: FocusRun | null;
   focusPrefs: FocusPrefs;
+  curiosity: CuriosityAttempt[];
+  curiosityRun: CuriosityRun | null;
   workouts: Workout[];
   social: Social[];
   money: Money[];

@@ -88,6 +88,13 @@
       </button>
       <button class="linkbtn rhythm-link" id="w-link" type="button" data-act="open-week" hidden>Weekly review</button>
 
+      <button class="nudge cu-card" id="cu-card" type="button" data-act="open-curiosity">
+        <span class="nudge-i" data-icon="spark"></span>
+        <span class="nudge-t"><b id="cu-card-t">Curiosity Block</b><small id="cu-card-s"></small></span>
+        <span class="fs-card-k cu-card-k" id="cu-card-k"></span>
+        <span class="nudge-go" data-icon="chevR"></span>
+      </button>
+
       <button class="nudge fs-card" id="fs-card" type="button" data-act="open-session">
         <span class="nudge-i" data-icon="timer"></span>
         <span class="nudge-t"><b id="fs-card-t">Focus Session</b><small id="fs-card-s"></small></span>
@@ -661,6 +668,17 @@
     </header>
     <div class="fs-body" id="fs-body"></div>
     <datalist id="fs-labels"></datalist>
+  </div>
+</div>
+
+<div class="fs cu" id="curiosity" hidden role="dialog" aria-modal="true" aria-label="Curiosity Block">
+  <div class="fs-in">
+    <header class="fs-h">
+      <div class="fs-hl"><p class="kicker" id="cu-kicker">Curiosity Block</p><div class="fs-pips" id="cu-pips"></div></div>
+      <button class="fs-hbtn" type="button" id="cu-map" data-cu="map"></button>
+      <button class="x" type="button" data-cu="close" aria-label="Close">×</button>
+    </header>
+    <div class="fs-body" id="cu-body"></div>
   </div>
 </div>
 

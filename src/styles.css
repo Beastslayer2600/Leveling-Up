@@ -1445,3 +1445,41 @@ body.timer-open { overflow: hidden; }
 .g-sub { margin: 4px 0 0; font-family: var(--f-display); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .g-rated { align-self: end; padding-bottom: 12px; }
 @media (max-width: 420px) { .ana-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ana-cmp { grid-template-columns: 1fr; } }
+
+/* ---------- Curiosity Block ---------- */
+.nudge.cu-card.is-live { border-color: var(--c-mind); animation: fsglow 2.4s ease-in-out infinite; --ph: var(--c-mind); }
+.nudge.cu-card.is-live .nudge-t small { color: var(--c-mind); font-weight: 600; }
+.cu-card-k { color: var(--c-mind); }
+.cu { --ph: var(--c-mind); }
+.cu .fs-badge, .cu .fs-chip.gold { color: var(--gold-hi); }
+.cu-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.cu-row b { font-family: var(--f-mono); font-size: 14px; text-align: right; font-weight: 600; }
+.cu-lesson, .cu-puzzle, .cu-reveal { display: flex; flex-direction: column; gap: 16px; }
+.cu-hook { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(26px, 7.6vw, 34px); line-height: 1.15; letter-spacing: 0.01em; text-shadow: 0 0 40px color-mix(in srgb, var(--ph) 22%, transparent); }
+.cu-core { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+.cu-remember { margin: 0; padding: 14px 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--ph) 45%, var(--line)); background: color-mix(in srgb, var(--ph) 8%, var(--panel)); font-size: 17px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
+.cu-title { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: 30px; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.05; }
+.cu-prompt { margin: 0; font-size: 18px; line-height: 1.55; overflow-wrap: anywhere; }
+.cu-hint { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line-2); color: var(--ink-2); font-size: 16px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+.cu-hintbtn { align-self: flex-start; padding: 6px 0; }
+.cu-field { margin: 0; }
+.cu-text { min-height: 190px; resize: vertical; font-size: 17px; line-height: 1.5; }
+.cu-field .hint { min-height: 1.3em; }
+.fs-go:disabled { opacity: 0.4; filter: saturate(0.4); }
+.cu-mine { margin: 0; padding: 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.cu-mine p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.cu-answer { padding: 16px; border-radius: 14px; border: 1px solid rgba(245, 185, 66, 0.5); background: rgba(245, 185, 66, 0.09); display: flex; flex-direction: column; gap: 8px; font-size: 18px; line-height: 1.4; }
+.cu-status { align-self: flex-start; font-family: var(--f-display); font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-hi); }
+.cu-why { display: flex; flex-direction: column; gap: 10px; }
+.cu-why p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.cu-scorebox { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.cu-scores { display: grid; gap: 10px; }
+.cu-score { text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--panel); display: flex; flex-direction: column; gap: 3px; transition: border-color 0.15s, transform 0.1s; }
+.cu-score:hover { border-color: var(--ph); }
+.cu-score:active { transform: scale(0.985); }
+.cu-score b { font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase; }
+.cu-score small { color: var(--muted); font-size: 14px; }
+.cu-node { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.cu-rel { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--ink-2); overflow-wrap: anywhere; }
+.cu-rel b { color: var(--ink); }
+.cu .btn svg { width: 20px; height: 20px; flex: none; }

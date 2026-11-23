@@ -94,7 +94,7 @@ export function initialTab(): Tab {
 }
 
 /** Upsert a record in one of the collections. */
-export function put<K extends "quests" | "pursuits" | "practice" | "games" | "rhythm" | "journal" | "focusSlots" | "workouts" | "social" | "money" | "meals" | "days">(
+export function put<K extends "quests" | "pursuits" | "practice" | "games" | "rhythm" | "journal" | "focusSlots" | "curiosity" | "workouts" | "social" | "money" | "meals" | "days">(
   coll: K,
   obj: Data[K][number],
 ): void {

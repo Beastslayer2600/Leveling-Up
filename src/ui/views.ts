@@ -11,6 +11,7 @@ import type { Quest } from "../lib/leveling/types";
 import { journaledOn } from "../lib/leveling/journal";
 import { renderJournal } from "./journal";
 import { renderFocus, renderMorningCard, settleTimer } from "./rhythm";
+import { renderCuriosity } from "./curiosity";
 import { renderSession } from "./session";
 import { renderSkills } from "./skills";
 import { moveIndicators } from "./motion";
@@ -94,6 +95,7 @@ export function render(): void {
   ({ missions: renderMissions, journal: renderJournal, body: renderBody, social: renderSocial, money: renderMoney, skills: renderSkills, character: renderCharacter })[S.tab]();
   renderFocus();
   renderSession();
+  renderCuriosity();
 }
 
 function logRows(): string {

@@ -188,3 +188,28 @@ export const PRACTICE = {
   /** Hour milestones shown on each skill. */
   milestones: [1, 5, 10, 25, 50, 100, 250, 500, 1000],
 };
+
+/* Curiosity Block: a short lesson, then a puzzle with a known answer. You reason first, then see the answer. */
+export const CURIOSITY = {
+  /** Category that gets the XP (Mind is the Focus attribute). */
+  cat: "mind" as CatId,
+  /** Paid for writing real reasoning before the reveal, whatever the result. Wrong guesses still earn. */
+  attemptXp: 10,
+  /** Extra when you self-score the answer right, and when you self-score the method right. The method pays more: it is the thing being trained. */
+  answerXp: 5,
+  methodXp: 10,
+  /** Extra on the hardest rung. */
+  hardXp: 5,
+  /** Reading the lesson before the puzzle. Paid with the attempt, not on its own. */
+  lessonXp: 5,
+  /** Puzzles that pay XP per day. Later ones are still saved and still count for the map. */
+  dailyPaid: 3,
+  /** Reasoning shorter than this can't be locked in. The reveal only opens after a real attempt. */
+  minChars: 20,
+  maxChars: 2000,
+  /** The ladder moves up after this many right answers in a row, and down after a miss. */
+  climbAfter: 2,
+  levels: 3,
+  /** Maths-heavy puzzles come up this rarely: one in every this many puzzles, and only from the top rung. */
+  mathEvery: 5,
+};

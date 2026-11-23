@@ -21,6 +21,7 @@ import { $, ICON } from "./ui/dom";
 import { toast } from "./ui/fx";
 import { initJournal } from "./ui/journal";
 import { closeFocus, openFocus } from "./ui/focus";
+import { initCuriosity, openCuriosity } from "./ui/curiosity";
 import { initRhythm } from "./ui/rhythm";
 import { initSession, openSession } from "./ui/session";
 import { openPractice, skillAction } from "./ui/skills";
@@ -45,6 +46,7 @@ initSheets();
 initJournal();
 initRhythm();
 initSession();
+initCuriosity();
 initTimer();
 
 /* ---------- missions ---------- */
@@ -283,11 +285,13 @@ document.addEventListener("click", (e) => {
     case "open-debrief": openFocus("debrief"); break;
     case "open-week": openFocus("week"); break;
     case "open-session": openSession(); break;
+    case "open-curiosity": openCuriosity(); break;
   }
 });
 
 window.addEventListener("hashchange", () => {
   if (location.hash === "#today/focus") return openSession();
+  if (location.hash === "#today/curiosity") return openCuriosity();
   const f = focusFromHash();
   if (f !== S.focus) { S.focus = f; closeSheet(); render(); }
   if (f) return;
@@ -297,9 +301,11 @@ window.addEventListener("hashchange", () => {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
 
 const startInSession = location.hash === "#today/focus";
+const startInCuriosity = location.hash === "#today/curiosity";
 render();
 setTab(S.tab);
 if (startInSession) openSession();
+if (startInCuriosity) openCuriosity();
 after();
 // First run: once we know whose log this is, offer setup so the app fits this player.
 void initSync(() => {

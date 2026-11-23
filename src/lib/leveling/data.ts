@@ -1,5 +1,6 @@
 import { blankPrefs, guessCurrency, normalizePrefs } from "./prefs.js";
 import { normalizePursuit } from "./practice.js";
+import { normalizeAttempt, normalizeCuriosityRun } from "./curiosity.js";
 import { normalizeFocusPrefs, normalizeRun } from "./session.js";
 import { blankRelease } from "./virtues.js";
 import { blankStats } from "./xp.js";
@@ -57,6 +58,8 @@ export function blankData(now = Date.now()): Data {
     focusSlots: [],
     focusRun: null,
     focusPrefs: normalizeFocusPrefs(undefined),
+    curiosity: [],
+    curiosityRun: null,
     workouts: [],
     social: [],
     money: [],
@@ -87,6 +90,8 @@ export function normalize(raw: unknown): Data {
     focusSlots: arr(d.focusSlots),
     focusRun: normalizeRun(d.focusRun),
     focusPrefs: normalizeFocusPrefs(d.focusPrefs),
+    curiosity: arr(d.curiosity).map(normalizeAttempt).filter((a): a is NonNullable<typeof a> => !!a),
+    curiosityRun: normalizeCuriosityRun(d.curiosityRun),
     workouts: arr(d.workouts),
     social: arr(d.social),
     money: arr(d.money),

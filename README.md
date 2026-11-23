@@ -41,6 +41,21 @@ Open **Focus Session** from the Missions tab (or go to `#today/focus`). A sessio
 - **XP:** each block pays up to 20 XP to Mind (in proportion to the time worked, nothing extra for overtime), plus a 25 XP bonus for completing all three blocks. Tune every number in `src/lib/leveling/config.ts`.
 - **Accurate in the background:** the timer stores timestamps and works the time out from the clock whenever it looks, so a locked screen or a background tab can't make it drift. Sounds and vibration only play while the app is awake, so when you come back after a boundary has passed it tells you how long ago it ended.
 
+## Curiosity Block
+
+Open **Curiosity Block** from the Missions tab (or go to `#today/curiosity`). Each block has two parts, built to fill the gaps when you're bored with something that makes you think.
+
+- **The lesson:** a short teach on the idea behind the puzzle: a hook, the core idea and one line to hold on to. It never gives away the answer.
+- **The puzzle:** a question with a known, defensible answer. You write your reasoning first. The answer stays hidden until you've written at least 20 characters, so you can't skip the thinking. A rough attempt is enough, and you can ask for a hint.
+- **The reveal:** the answer, why it works, and what you wrote, side by side. Then you score yourself honestly: **Got both**, **Right answer, shaky reasoning**, **Right reasoning, wrong answer** or **Missed it**.
+- **XP (Mind):** 10 for the reasoning and 5 for the lesson, whatever the result, plus 5 for a right answer, 10 for sound method and 5 more on the hardest rung. A miss still pays 15. The first three puzzles a day pay XP; later ones are saved and still count for the map.
+- **Difficulty ladder:** Warm-up, Stretch, Hard. Two right answers in a row climb a rung, a miss drops one, and a "right reasoning, wrong answer" holds still. Puzzles don't repeat until the bank is used up, and the topic changes where it can.
+- **Mostly conceptual:** philosophy, physics intuition, logic and reasoning, mind and memory, and language. Maths-heavy puzzles are a rare hard mode: only on the top rung, and about one in five.
+- **The map:** every finished puzzle becomes a node under its topic, and puzzles that share an idea (entropy, evidence, knowledge, the comparative method) are tied together. The Map view shows topic coverage, the connections and your recent attempts.
+- **Saved as you type:** your reasoning is kept on the device while you write, so closing the app mid-puzzle loses nothing. Attempts sync with the rest of the log.
+
+**Adding puzzles:** append an object to `PUZZLES` in [`src/lib/leveling/puzzles.ts`](src/lib/leveling/puzzles.ts) with a unique `id`, a `level` of 1 to 3, a `prompt`, an `answer`, the reasoning in `why`, a short `lesson` and some `tags`. Tags draw the lines on the map. Every number (XP, the daily limit, the minimum length, how fast the ladder climbs) is in `CURIOSITY` in [`config.ts`](src/lib/leveling/config.ts).
+
 ## Rules
 
 - Player levels cost 100 × L XP to go from level L to L+1. Category levels cost 50 × L.
