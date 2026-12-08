@@ -2,6 +2,8 @@ import { EVENT_TYPES } from "../src/lib/leveling/events.js";
 import { clearCookie, hashPassword, readSession, sameOrigin, sameToken, sessionCookie, signSession, verifyPassword } from "./auth.js";
 import type { Sql } from "./db.js";
 import { randomBytes } from "node:crypto";
+import { summarize, zonedNow } from "./summary.js";
+import type { Data } from "../src/lib/leveling/types.js";
 
 export interface Env {
   AUTH_SECRET?: string;
@@ -11,6 +13,10 @@ export interface Env {
   INVITE_CODE?: string;
   /** Bearer token other apps (Judges Companion…) use to send events. */
   EVENT_TOKEN?: string;
+  /** Bearer token the owner's Front Desk uses to read today's summary. Read only. */
+  SUMMARY_TOKEN?: string;
+  /** Time zone for "today" in the summary. Default Africa/Johannesburg. */
+  TIME_ZONE?: string;
   ANTHROPIC_API_KEY?: string;
 }
 
@@ -227,6 +233,26 @@ export async function eventsRoute(req: Request, d: Deps): Promise<Response> {
     [owner, key, type, date],
   );
   return json({ ok: true, accepted: rows.length > 0 });
+}
+
+/* ---------- /api/summary ---------- */
+
+/**
+ * GET (Bearer SUMMARY_TOKEN): today's game summary for the owner (OWNER_EMAIL),
+ * read by the owner's Front Desk. Read only, game facts only (see summary.ts).
+ */
+export async function summaryRoute(req: Request, d: Deps): Promise<Response> {
+  if (req.method !== "GET") return err(405, "Method not allowed");
+  const auth = req.headers.get("authorization") || "";
+  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+  if (!d.env.SUMMARY_TOKEN || !sameToken(token, d.env.SUMMARY_TOKEN)) return err(401, "Unauthorized");
+  if (await limited(d.sql, "summary", 120, 60)) return err(429, "Slow down");
+  const ownerEmail = (d.env.OWNER_EMAIL || "").trim().toLowerCase();
+  const users = ownerEmail ? await d.sql.query<{ id: string }>(`select id from lu_users where email = $1`, [ownerEmail]) : [];
+  if (!users.length) return err(409, "No account for OWNER_EMAIL yet.");
+  const rows = await d.sql.query<{ doc: Partial<Data> }>(`select doc from lu_state where user_id = $1`, [users[0].id]);
+  const summary = summarize(rows[0]?.doc ?? null, zonedNow(d.env.TIME_ZONE || "Africa/Johannesburg"));
+  return json(summary ? { summary } : { summary: null, note: "Nothing synced from the app yet." });
 }
 
 /* ---------- /api/coach ---------- */
