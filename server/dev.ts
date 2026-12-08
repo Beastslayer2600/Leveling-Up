@@ -1,7 +1,7 @@
 /* Dev only: serve /api/* from the Vite dev server with an in-memory Postgres (PGlite).
    Data resets when the dev server restarts. Never imported by the production build. */
 import { randomBytes } from "node:crypto";
-import { authRoute, coachRoute, eventsRoute, stateRoute, voiceRoute, type Deps } from "./app.js";
+import { authRoute, coachRoute, eventsRoute, stateRoute, summaryRoute, voiceRoute, type Deps } from "./app.js";
 import { SCHEMA, type Sql } from "./db.js";
 
 const ROUTES: Record<string, (req: Request, d: Deps) => Promise<Response>> = {
@@ -9,6 +9,7 @@ const ROUTES: Record<string, (req: Request, d: Deps) => Promise<Response>> = {
   state: stateRoute,
   voice: voiceRoute,
   events: eventsRoute,
+  summary: summaryRoute,
   coach: coachRoute,
 };
 

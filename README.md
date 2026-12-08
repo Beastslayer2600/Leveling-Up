@@ -98,6 +98,8 @@ When the server has a database, the app asks you to sign in or create an account
   - `OWNER_EMAIL`: optional. Your own account's email: XP events from other apps go to it, and it can always sign up even when an invite code is set.
   - `INVITE_CODE`: optional. When set, new accounts need this code to sign up. Leave it unset to let anyone sign up.
   - `EVENT_TOKEN`: the bearer token other apps use to send XP events.
+  - `SUMMARY_TOKEN`: optional. The bearer token your Front Desk uses to read today's summary (`GET /api/summary`): level, streak, today's missions, main quest, must-dos and the Morning Sequence. Read only; no journal, money, body, social or faith data.
+  - `TIME_ZONE`: optional. The day boundary for that summary. Default `Africa/Johannesburg`.
   - `ANTHROPIC_API_KEY`: optional, and switches on the coach.
 - **Without `DATABASE_URL`:** the app keeps working on each device on its own.
 - **Testing locally:** `npm run dev` serves the same API from an in-memory Postgres.

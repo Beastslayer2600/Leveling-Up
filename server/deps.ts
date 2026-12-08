@@ -24,6 +24,8 @@ export async function deps(): Promise<Deps> {
     AUTH_SECRET: process.env.AUTH_SECRET,
     OWNER_EMAIL: process.env.OWNER_EMAIL,
     EVENT_TOKEN: process.env.EVENT_TOKEN,
+    SUMMARY_TOKEN: process.env.SUMMARY_TOKEN,
+    TIME_ZONE: process.env.TIME_ZONE,
     INVITE_CODE: process.env.INVITE_CODE,
     ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
   };
